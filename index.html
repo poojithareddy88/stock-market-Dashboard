@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Market Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📈 Stock Market Dashboard</h1>
+
+    <div class="search-box">
+        <input type="text" id="symbolInput" placeholder="Enter Stock Symbol (e.g., IBM)" onkeypress="if(event.key==='Enter')fetchStock()">
+        <button onclick="fetchStock()">
+            <span class="btn-text">Search</span>
+            <span class="btn-icon">🔍</span>
+        </button>
+    </div>
+
+    <div id="stockCard" class="stock-card" style="display:none;">
+        <div class="stock-header">
+            <h2 id="stockSymbol"></h2>
+            <span class="pulse-indicator"></span>
+        </div>
+        <div class="price-display">
+            <span class="currency">$</span>
+            <span id="stockPrice" class="price-value"></span>
+        </div>
+        <div class="change-container">
+            <div class="change-item">
+                <span class="label">Change:</span>
+                <span id="stockChange" class="value"></span>
+            </div>
+            <div class="change-item">
+                <span class="label">Change %:</span>
+                <span id="stockPercent" class="value"></span>
+            </div>
+        </div>
+        <canvas id="miniChart" width="400" height="100"></canvas>
+        <p class="update-time">Last Updated: <span id="stockTime"></span></p>
+    </div>
+
+    <p id="errorMessage" class="error"></p>
+</div>
+
+<div class="particles"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
